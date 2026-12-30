@@ -290,7 +290,7 @@ function App() {
       className="relative h-screen overflow-hidden bg-white dark:bg-[#18222d] transition-colors duration-200"
       dir={isRTL ? 'rtl' : 'ltr'}
     >
-      <h1 className="sr-only">myTodo</h1>
+      <h1 className="sr-only">Barge</h1>
 
       <div
         ref={pageScrollRef}

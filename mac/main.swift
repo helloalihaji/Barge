@@ -465,7 +465,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             defer: false
         )
         window.isReleasedWhenClosed = false
-        window.title = "myTodo"
+        window.title = "Barge"
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = false
@@ -557,7 +557,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             return
         }
         guard let execURL = Bundle.main.executableURL else { return }
-        let helperURL = execURL.deletingLastPathComponent().appendingPathComponent("myTodoQuickNote")
+        let helperURL = execURL.deletingLastPathComponent().appendingPathComponent("BargeQuickNote")
         guard FileManager.default.isExecutableFile(atPath: helperURL.path) else { return }
 
         let proc = Process()
@@ -703,18 +703,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         mainMenu.addItem(appMenuItem)
         let appMenu = NSMenu()
         appMenuItem.submenu = appMenu
-        appMenu.addItem(withTitle: "About myTodo", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: "About Barge", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(NSMenuItem.separator())
         let quickNoteMenuItem = appMenu.addItem(withTitle: "Quick Note at Cursor", action: #selector(triggerQuickNoteFromMenu), keyEquivalent: "n")
         quickNoteMenuItem.target = self
         quickNoteMenuItem.keyEquivalentModifierMask = [.control, .option]
         appMenu.addItem(NSMenuItem.separator())
-        appMenu.addItem(withTitle: "Hide myTodo", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "Hide Barge", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         let hideOthers = appMenu.addItem(withTitle: "Hide Others", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
         hideOthers.keyEquivalentModifierMask = [.command, .option]
         appMenu.addItem(withTitle: "Show All", action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
         appMenu.addItem(NSMenuItem.separator())
-        appMenu.addItem(withTitle: "Quit myTodo", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit Barge", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 
         // Edit Menu
         let editMenuItem = NSMenuItem()

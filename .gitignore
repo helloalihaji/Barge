@@ -1,6 +1,7 @@
 node_modules/
 dist/
-myTodo.app/
+*.app/
+*.dmg
 .env
 .env.*
 !.env.example
